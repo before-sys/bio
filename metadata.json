@@ -1,0 +1,6 @@
+{
+  "name": "Beforov — Bio & Setup",
+  "description": "Personal bio, Gentoo Linux x86_64 setup, soldering & development notes, and 88x31 web buttons by Beforov.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
