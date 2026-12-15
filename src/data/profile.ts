@@ -12,12 +12,14 @@ export interface WebButton {
   height?: number;
 }
 
+const base = import.meta.env.BASE_URL;
+
 export const PROFILE = {
   name: 'Beforov',
   pronouns: 'he/him',
   about: 'I like tinkering with hardware.',
   quote: 'Let it be.',
-  avatarSrc: '/assets/aistudio/elfgifu_7e6573ac.jpg',
+  avatarSrc: `${base}assets/aistudio/elfgifu_7e6573ac.jpg`,
   avatarAlt: 'Beforov',
   favColor: '#ffffff',
   favMusic: 'scenecore',
@@ -52,52 +54,52 @@ export const PROFILE = {
   ] satisfies SocialLink[],
   buttons: [
     {
-      src: '/assets/gifs/gentoo-badge.png',
+      src: `${base}assets/gifs/gentoo-badge.png`,
       alt: 'Gentoo Linux',
       href: 'https://www.gentoo.org',
       width: 80,
       height: 15,
     },
     {
-      src: '/assets/gifs/amd_powered.gif',
+      src: `${base}assets/gifs/amd_powered.gif`,
       alt: 'Powered by AMD',
     },
     {
-      src: '/assets/gifs/gnu-linux.gif',
+      src: `${base}assets/gifs/gnu-linux.gif`,
       alt: 'Made on GNU/Linux',
     },
     {
-      src: '/assets/gifs/neovim.gif',
+      src: `${base}assets/gifs/neovim.gif`,
       alt: 'Made with Neovim',
       href: 'https://neovim.io',
     },
     {
-      src: '/assets/gifs/vim.gif',
+      src: `${base}assets/gifs/vim.gif`,
       alt: 'Edited with Vim',
     },
     {
-      src: '/assets/gifs/powered-cpp.gif',
+      src: `${base}assets/gifs/powered-cpp.gif`,
       alt: 'C++',
     },
     {
-      src: '/assets/gifs/github.gif',
+      src: `${base}assets/gifs/github.gif`,
       alt: 'GitHub',
       href: 'https://github.com/before-sys',
     },
     {
-      src: '/assets/gifs/ribboncable.gif',
+      src: `${base}assets/gifs/ribboncable.gif`,
       alt: 'Hardware',
     },
     {
-      src: '/assets/gifs/machine_cat.gif',
+      src: `${base}assets/gifs/machine_cat.gif`,
       alt: 'machine_cat.exe',
     },
     {
-      src: '/assets/gifs/linuxnow2.gif',
+      src: `${base}assets/gifs/linuxnow2.gif`,
       alt: 'Linux Now! 2.0',
     },
     {
-      src: '/assets/gifs/hackerpowered.gif',
+      src: `${base}assets/gifs/hackerpowered.gif`,
       alt: 'Hacker Powered',
     },
   ] satisfies WebButton[],

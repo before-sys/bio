@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {PROFILE} from './data/profile';
 
 const LIKE_KEY = 'beforov_profile_liked_v1';
@@ -41,6 +41,11 @@ function PixelHeart({filled}: {filled: boolean}) {
 
 export default function App() {
   const [liked, setLiked] = useState<boolean>(() => getInitialLiked());
+
+  useEffect(() => {
+    const cursorUrl = `${import.meta.env.BASE_URL}assets/cursors/arrow_rl.cur`;
+    document.documentElement.style.setProperty('--site-cursor', `url("${cursorUrl}") 0 1`);
+  }, []);
 
   const toggleLike = () => {
     setLiked((prev) => {

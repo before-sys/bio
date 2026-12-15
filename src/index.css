@@ -6,7 +6,7 @@
     color: #e5e5e5;
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     line-height: 1.55;
-    cursor: url("/assets/cursors/arrow_rl.cur") 0 1, auto;
+    cursor: var(--site-cursor, url("/assets/cursors/arrow_rl.cur") 0 1), auto;
   }
 
   body {
@@ -24,7 +24,7 @@
   a,
   button,
   [role="button"] {
-    cursor: url("/assets/cursors/arrow_rl.cur") 0 1, pointer;
+    cursor: var(--site-cursor, url("/assets/cursors/arrow_rl.cur") 0 1), pointer;
   }
 
   a {
