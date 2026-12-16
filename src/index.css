@@ -1,57 +1,390 @@
 @import "tailwindcss";
 
-@layer base {
-  html {
-    background-color: #0d0d0d;
-    color: #e5e5e5;
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-    line-height: 1.55;
-    cursor: var(--site-cursor, url("/assets/cursors/arrow_rl.cur") 0 1), auto;
-  }
+@property --a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 135deg;
+}
 
-  body {
-    margin: 0;
-    min-width: 320px;
-    background-color: #0d0d0d;
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 24px 24px;
-    color: #e5e5e5;
-    -webkit-font-smoothing: none;
-  }
+@property --p {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 20%;
+}
 
-  a,
-  button,
-  [role="button"] {
-    cursor: var(--site-cursor, url("/assets/cursors/arrow_rl.cur") 0 1), pointer;
-  }
+@property --c1 {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #1f1f1f;
+}
 
-  a {
-    color: #ffffff;
-    text-decoration: none;
-  }
+@property --c2 {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #111111;
+}
 
-  a:hover,
-  a:focus-visible {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+@property --_g {
+  syntax: "*";
+  inherits: false;
+}
+
+:root {
+  --surface: #111111;
+  --surface-raised: #1f1f1f;
+  --border: #1e1e1e;
+  --text: #e5e5e5;
+  --muted: #a3a3a3;
+  --subtle: #737373;
+  --accent: #ffffff;
+  --link: #e5e5e5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  --s: 80px;
+  --a: 135deg;
+  --p: 20%;
+  --c1: var(--surface-raised);
+  --c2: var(--surface);
+  --_g: #0000, var(--c1) 2deg calc(var(--a) - 2deg), #0000 var(--a);
+  background-color: var(--c2);
+  background-image:
+    conic-gradient(from calc(-45deg - var(--a) / 2) at top var(--p) left var(--p), var(--_g)),
+    conic-gradient(from calc(-45deg - var(--a) / 2) at top var(--p) left var(--p), var(--_g)),
+    conic-gradient(from calc(45deg - var(--a) / 2) at top var(--p) right var(--p), var(--_g)),
+    conic-gradient(from calc(45deg - var(--a) / 2) at top var(--p) right var(--p), var(--_g)),
+    conic-gradient(from calc(-135deg - var(--a) / 2) at bottom var(--p) left var(--p), var(--_g)),
+    conic-gradient(from calc(-135deg - var(--a) / 2) at bottom var(--p) left var(--p), var(--_g)),
+    conic-gradient(from calc(135deg - var(--a) / 2) at bottom var(--p) right var(--p), var(--_g)),
+    conic-gradient(from calc(135deg - var(--a) / 2) at bottom var(--p) right var(--p), var(--_g));
+  background-size: calc(2 * var(--s)) calc(2 * var(--s));
+  background-attachment: fixed;
+  animation: 2s linear infinite alternate background-pattern;
+  cursor: var(--site-cursor, url("/assets/cursors/arrow_rl.cur") 0 1), auto;
+}
+
+body {
+  min-width: 320px;
+  color: var(--text);
+  background: transparent;
+  margin: 0;
+  font-family: "Balsamiq Sans", "Comic Sans MS", "DejaVu Sans", sans-serif;
+  line-height: 1.6;
+}
+
+@keyframes background-pattern {
+  0%,
+  15% {
+    --a: 135deg;
+    --p: 20%;
+    --c1: var(--surface-raised);
+    --c2: var(--surface);
+    background-position: 0 0, var(--s) var(--s);
+  }
+  45%,
+  50% {
+    --a: 90deg;
+    --p: 25%;
+    --c1: var(--surface-raised);
+    --c2: var(--surface);
+    background-position: 0 0, var(--s) var(--s);
+  }
+  50.01%,
+  55% {
+    --a: 90deg;
+    --p: 25%;
+    --c2: var(--surface-raised);
+    --c1: var(--surface);
+    background-position: var(--s) 0, 0 var(--s);
+  }
+  85%,
+  to {
+    --a: 135deg;
+    --p: 20%;
+    --c2: var(--surface-raised);
+    --c1: var(--surface);
+    background-position: var(--s) 0, 0 var(--s);
   }
 }
 
-.font-mono-clean {
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  font-variant-numeric: tabular-nums;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    animation: none;
+  }
+}
+
+a,
+button,
+[role="button"] {
+  cursor: var(--site-cursor, url("/assets/cursors/arrow_rl.cur") 0 1), pointer;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+  text-decoration: underline;
+}
+
+h3 {
+  color: var(--text);
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.progress-wrap {
+  background: var(--border);
+  z-index: 50;
+  pointer-events: none;
+  width: 100%;
+  height: 2px;
+  position: fixed;
+  inset: 0 0 auto;
+}
+
+.progress-bar {
+  background: var(--accent);
+  height: 100%;
+}
+
+.page-shell {
+  width: min(1120px, 100% - 2rem);
+  margin: 0 auto;
+  padding: 1rem 0;
+}
+
+.layout {
+  margin: 1rem 0;
+}
+
+.content {
+  gap: 1rem;
+  min-width: 0;
+  display: grid;
 }
 
 .pane {
-  border: 2px solid #52525b;
-  border-bottom: 4px solid #52525b;
-  background-color: #111111;
+  border: 2px solid var(--subtle);
+  border-bottom: 4px solid var(--subtle);
+  background: #111111e6;
   border-radius: 0;
 }
 
-.pixelated {
+.hero,
+.content > .pane,
+.pane-grid .pane {
+  padding: 1.5rem;
+}
+
+.pane-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  display: grid;
+}
+
+.pane-grid .pane {
+  flex-direction: column;
+  align-items: flex-start;
+  display: flex;
+}
+
+.span-all {
+  grid-column: 1 / -1;
+}
+
+.profile-details dl {
+  margin: 0;
+}
+
+.profile-details h3 {
+  margin-bottom: 0.8rem;
+}
+
+.profile-picture {
+  border: 2px solid var(--accent);
+  object-fit: cover;
+  border-radius: 8px;
+  width: 200px;
+  height: 200px;
+  margin: 0.8rem 0 0;
+  display: block;
+}
+
+.like-btn-80s {
+  width: 200px;
+  margin-top: 0.5rem;
+  border: 2px solid var(--subtle);
+  border-bottom-width: 4px;
+  background: #0d0d0d;
+  color: var(--text);
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-radius: 0;
+  padding: 0.45rem 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: border-color 0.15s, background-color 0.15s, transform 0.08s;
+}
+
+.like-btn-80s:hover {
+  border-color: var(--accent);
+}
+
+.like-btn-80s:active {
+  transform: translateY(1px);
+}
+
+.like-btn-80s.is-liked {
+  border-color: #ff2a55;
+  background: #1a0b10;
+  color: #ffffff;
+}
+
+.like-btn-80s:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.fact-list {
+  gap: 0.2rem;
+  margin: 0.8rem 0 0;
+  display: grid;
+}
+
+.fact-list > div {
+  flex-wrap: wrap;
+  column-gap: 0.5rem;
+  display: flex;
+}
+
+.fact-list dt::after {
+  content: ":";
+}
+
+.fact-list dt {
+  color: var(--text);
+  font-weight: 700;
+  display: inline;
+}
+
+.fact-list dd {
+  color: var(--muted);
+  margin: 0;
+  display: inline;
+}
+
+.swatch {
+  border: 1px solid var(--subtle);
+  vertical-align: -0.25em;
+  background: #ffffff;
+  width: 1.1em;
+  height: 1.1em;
+  margin-left: 0.35em;
+  display: inline-block;
+}
+
+.muted {
+  max-width: 55ch;
+  color: var(--muted);
+  margin: 0.8rem 0 0;
+}
+
+.chip-list {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+
+.chip-list a {
+  background: var(--surface-raised);
+  border-radius: 8px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.9rem;
+  display: inline-block;
+}
+
+blockquote {
+  max-width: 42rem;
+  color: var(--accent);
+  margin: 0;
+  font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+}
+
+blockquote p {
+  margin: 0;
+}
+
+.footer {
+  text-align: center;
+  color: var(--subtle);
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  font-size: 0.85rem;
+  display: flex;
+  position: relative;
+}
+
+.footer-badges {
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.badge-row {
+  flex-wrap: wrap;
+  flex: 0 auto;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+}
+
+.badge-row a,
+.badge-row span {
+  aspect-ratio: 88 / 31;
+  flex: 0 auto;
+  width: clamp(56px, 16vw, 88px);
+  line-height: 0;
+  display: inline-block;
+}
+
+.badge-row img {
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  display: block;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
+}
+
+@media (width <= 700px) {
+  .pane-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: center;
+  }
 }

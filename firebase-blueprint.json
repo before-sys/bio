@@ -1,0 +1,29 @@
+{
+  "entities": {
+    "ProfileStats": {
+      "title": "ProfileStats",
+      "description": "Global profile like counter stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "likes": {
+          "type": "integer",
+          "description": "Total global likes count (>= 0)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest like update."
+        }
+      },
+      "required": ["likes", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/stats/{statId}": {
+      "schema": {
+        "$ref": "#/entities/ProfileStats"
+      },
+      "description": "Global counters document (`profile`)."
+    }
+  }
+}

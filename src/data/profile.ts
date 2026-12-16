@@ -23,7 +23,7 @@ export const PROFILE = {
   avatarAlt: 'Beforov',
   favColor: '#ffffff',
   favMusic: 'scenecore',
-  os: 'Gentoo Linux x86_64',
+  os: 'Arch Linux x86_64',
   kernel: 'Custom monolithic',
   wm: 'Umbriel',
   shell: 'Zsh',
@@ -54,11 +54,17 @@ export const PROFILE = {
   ] satisfies SocialLink[],
   buttons: [
     {
-      src: `${base}assets/gifs/gentoo-badge.png`,
-      alt: 'Gentoo Linux',
-      href: 'https://www.gentoo.org',
-      width: 80,
-      height: 15,
+      src: `${base}assets/gifs/archlinux.gif`,
+      alt: 'Arch Linux',
+      href: 'https://archlinux.org',
+    },
+    {
+      src: `${base}assets/gifs/80s.gif`,
+      alt: 'I love the 1980s',
+    },
+    {
+      src: `${base}assets/gifs/c64ik.gif`,
+      alt: 'Commodore 64',
     },
     {
       src: `${base}assets/gifs/amd_powered.gif`,
@@ -102,5 +108,9 @@ export const PROFILE = {
       src: `${base}assets/gifs/hackerpowered.gif`,
       alt: 'Hacker Powered',
     },
-  ] satisfies WebButton[],
+    {
+      src: `${base}assets/gifs/bbs_face.gif`,
+      alt: 'BBS',
+    },
+  ] as WebButton[],
 };
