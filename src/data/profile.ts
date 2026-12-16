@@ -23,7 +23,7 @@ export const PROFILE = {
   avatarAlt: 'Beforov',
   favColor: '#ffffff',
   favMusic: 'scenecore',
-  os: 'Arch Linux x86_64',
+  os: 'Void Linux x86_64',
   kernel: 'Custom monolithic',
   wm: 'Umbriel',
   shell: 'Zsh',
@@ -54,9 +54,9 @@ export const PROFILE = {
   ] satisfies SocialLink[],
   buttons: [
     {
-      src: `${base}assets/gifs/archlinux.gif`,
-      alt: 'Arch Linux',
-      href: 'https://archlinux.org',
+      src: `${base}assets/gifs/voidlinux.gif`,
+      alt: 'Void Linux',
+      href: 'https://voidlinux.org',
     },
     {
       src: `${base}assets/gifs/80s.gif`,
